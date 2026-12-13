@@ -1,0 +1,27 @@
+{
+    "version": "0.1.1",
+    "description": "Post-quantum personal music server",
+    "homepage": "https://timbre.page",
+    "license": "AGPL-3.0-only",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/gettimbre/timbre/releases/download/v0.1.1/timbre-v0.1.1-x86_64-pc-windows-msvc.zip",
+            "hash": "6cc092c5e08a67c3e8372a769bfceb6ff1d9b8d1c83bcd0a5fe303832596feae"
+        }
+    },
+    "bin": "timbre.exe",
+    "checkver": {
+        "github": "https://github.com/gettimbre/timbre"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/gettimbre/timbre/releases/download/v$version/timbre-v$version-x86_64-pc-windows-msvc.zip",
+                "hash": {
+                    "url": "https://github.com/gettimbre/timbre/releases/download/v$version/SHA256SUMS.txt",
+                    "regex": "([a-fA-F0-9]{64})\\s+\\*?$basename"
+                }
+            }
+        }
+    }
+}
